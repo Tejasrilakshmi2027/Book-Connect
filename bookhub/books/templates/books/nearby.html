@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Books</title>
+</head>
+<body>
+
+<h2>📍 Books Near You</h2>
+
+{% if books %}
+    {% for book in books %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <img src="{{ book.image.url }}" width="150">
+            <h3>{{ book.title }}</h3>
+            <p>Author: {{ book.author }}</p>
+            <p>Distance: {{ book.distance }} km</p>
+            <p>Category: {{ book.category }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No nearby books found.</p>
+{% endif %}
+
+</body>
+</html>

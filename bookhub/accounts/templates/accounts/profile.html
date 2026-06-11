@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card" style="max-width:600px; margin:auto;">
+    <h2>{{ user.username }}</h2>
+    <p>Email: {{ user.email }}</p>
+    <p>Location: {{ user.profile.location }}</p>
+</div>
+
+{% endblock %}

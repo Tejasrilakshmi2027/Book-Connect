@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+    <style>
+        #scanner {
+            width: 300px;
+            height: 200px;
+            border: 2px dashed #444;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<script>
+navigator.geolocation.getCurrentPosition(
+    function(position) {
+        document.getElementById("id_latitude").value = position.coords.latitude;
+        document.getElementById("id_longitude").value = position.coords.longitude;
+    },
+    function() {
+        alert("Location access denied. Nearby search may not work.");
+    }
+);
+</script>
+
+<body>
+
+<h2>📘 Add Book</h2>
+
+<!-- ISBN OPTIONS -->
+<h3>Get ISBN</h3>
+
+<button id="start-camera">📷 Scan with Camera</button>
+<br><br>
+
+<label>📸 Upload Barcode Image</label>
+<input type="file" id="barcode-image" accept="image/*">
+
+<br><br>
+
+<div id="scanner"></div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+<script src="{% static 'js/barcode.js' %}"></script>
+
+<hr>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>ISBN</label>
+    <input type="text" name="isbn" id="isbn">
+
+    {{ form.as_p }}
+
+    <button type="submit">Upload Book</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="margin-bottom: 10px;">Available Books 📖</h2>
+
+<div class="book-grid">
+    {% for book in books %}
+        <div class="card">
+            <img src="{{ book.image.url }}" class="book-img">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+            <a href="#" class="btn">View</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
